@@ -9,6 +9,8 @@ https://7n76drftjr-design.github.io/development-prompts/
 
 ## 収録内容
 
+- [curlコマンド生成・APIリクエスト解析](prompts/api/curl-generator.md)：JavaのResource・DTO・Enum等からAPI情報とリクエストボディを解析し、編集可能なJSONとcurlを生成
+
 - [UTテストケース作成](prompts/testing/ut-test.md)：Javaのクラス・メソッド単位の単体テスト設計
 - [ITテストケース作成](prompts/testing/it-test.md)：画面・API・Java・DBの結合テスト設計
 
