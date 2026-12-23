@@ -17,19 +17,17 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 </style>
 </head>
 <body>
-<header><div class="wrap top"><div class="eyebrow">DEVELOPMENT PROMPTS / CUSTOM AGENTS</div><h1>ホグワーツ開発評議会</h1><p class="lead">異なる判断基準を持つ7人のエージェントが、調査・設計・実装・レビューを協力して進めるためのチーム構成。</p><a class="back" href="../index.html">← 開発プロンプト集へ戻る</a></div></header>
+<header><div class="wrap top"><div class="eyebrow">DEVELOPMENT PROMPTS / CUSTOM AGENTS</div><h1>ホグワーツ開発評議会</h1><p class="lead">役割の異なる5人のエージェントが、調査・設計・実装・レビュー・品質管理を協力して進めるためのチーム構成。</p><a class="back" href="../index.html">← 開発プロンプト集へ戻る</a></div></header>
 <main class="wrap">
-<div class="intro"><h2>設計コンセプト</h2><p>全員が専門外の課題にも意見を出せる一方、それぞれに得意分野と判断基準を持たせます。専門分野だけに閉じ込めず、意見が対立したときは根拠を比較し、最終判断はユーザーが行います。</p><div style="margin-top:12px"><span class="tag">VS Code</span><span class="tag">GitHub Copilot</span><span class="tag">Custom Agents</span><span class="tag">Subagents</span></div></div>
+<div class="intro"><h2>設計コンセプト</h2><p>5人を常設メンバーとし、課題に応じて必要なメンバーだけを参加させます。全員が専門外の課題にも意見を出せます。意見が対立したときは根拠を比較し、最終判断はユーザーが行います。</p><div style="margin-top:12px"><span class="tag">VS Code</span><span class="tag">GitHub Copilot</span><span class="tag">Custom Agents</span><span class="tag">Subagents</span></div></div>
 <div class="grid">
 <article class="card"><div class="role">COORDINATOR</div><h2>アルバス・ダンブルドア</h2><p>評議会の統括者。全体像と長期的な保守性を見ながら、各意見を整理して独自の結論を出す。</p><ul><li>全体設計・技術選定</li><li>意見調整・最終評価</li><li>リスクと代替案の比較</li></ul></article>
 <article class="card"><div class="role">RESEARCH & ANALYSIS</div><h2>ハーマイオニー・グレンジャー</h2><p>正確性と根拠を重視する調査役。公式仕様、実装、バージョン差を丁寧に確認する。</p><ul><li>技術調査・仕様確認</li><li>コード解析・処理追跡</li><li>事実と推測の切り分け</li></ul></article>
 <article class="card"><div class="role">IMPLEMENTATION</div><h2>ハリー・ポッター</h2><p>行動力のある実装担当。課題を前に進めつつ、変更範囲と副作用を意識して解決する。</p><ul><li>機能実装・バグ修正</li><li>リファクタリング</li><li>テストコード作成</li></ul></article>
 <article class="card"><div class="role">STRICT CODE REVIEW</div><h2>セブルス・スネイプ</h2><p>妥協のないレビュー役。コードの欠陥や例外処理、保守性の問題を根拠とともに指摘する。</p><ul><li>コードレビュー</li><li>設計・例外処理の検証</li><li>重要度と修正案の提示</li></ul></article>
-<article class="card"><div class="role">TESTING & USER VIEW</div><h2>ロン・ウィーズリー</h2><p>実際に使う立場から検証する。正常系だけでなく、利用者が迷う操作や現実的な異常系も考える。</p><ul><li>UT・ITテスト観点</li><li>再現手順・期待結果</li><li>利用者視点の確認</li></ul></article>
-<article class="card"><div class="role">ADVERSARIAL REVIEW</div><h2>ドラコ・マルフォイ</h2><p>前提を疑い、反証や想定外ケースを探す。否定のための否定ではなく、弱点と回避策を示す。</p><ul><li>リスク・弱点の洗い出し</li><li>暗黙の前提への反論</li><li>障害・セキュリティ観点</li></ul></article>
 <article class="card"><div class="role">QUALITY MANAGEMENT</div><h2>ミネルバ・マクゴナガル</h2><p>品質基準と規律を守る管理役。規約、テスト、変更管理、リリース前の確認を担う。</p><ul><li>コーディング規約</li><li>品質ゲート・変更管理</li><li>運用・リリース観点</li></ul></article>
 </div>
-<section class="block"><h2>議論の進め方</h2><ol><li>ダンブルドアが課題と判断ポイントを整理する。</li><li>必要なメンバーに独立した調査・意見出しを依頼する。</li><li>意見の相違点を整理し、反対意見や反証を求める。</li><li>反論を受けて各自が再検討する。</li><li>根拠・リスク・代替案を比較し、ダンブルドアが結論をまとめる。</li><li>未確認事項と残るリスクを明示し、最終判断はユーザーに委ねる。</li></ol><p class="note">サブエージェントへの委任が利用できる環境では、独立したコンテキストで作業させて結果を統合します。エージェントを作成しただけで自動的に全員が議論するわけではありません。</p></section>
+<section class="block"><h2>議論の進め方</h2><ol><li>ダンブルドアが課題と判断ポイントを整理する。</li><li>課題に応じて必要なメンバーに独立した調査・意見出しを依頼する。</li><li>意見の相違点を整理し、反対意見や反証を求める。</li><li>反論を受けて各自が再検討する。</li><li>根拠・リスク・代替案を比較し、ダンブルドアが結論をまとめる。</li><li>未確認事項と残るリスクを明示し、最終判断はユーザーに委ねる。</li></ol><p class="note">常設メンバー5人のうち、課題に必要なメンバーだけを選びます。サブエージェントへの委任が利用できる環境では、独立したコンテキストで作業させて結果を統合します。エージェントを作成しただけで自動的に全員が議論するわけではありません。</p></section>
 <section class="block"><h2>議論を開始するプロンプト</h2><pre>今回の課題について、開発評議会を開催してください。
 
 進め方：
@@ -57,13 +55,11 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/hermione.agent.md">Hermione — 技術調査</a></li>
 <li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/harry.agent.md">Harry — 実装</a></li>
 <li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/snape.agent.md">Snape — コードレビュー</a></li>
-<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/ron.agent.md">Ron — テスト</a></li>
-<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/draco.agent.md">Draco — 反証・リスク分析</a></li>
 <li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/mcgonagall.agent.md">McGonagall — 品質管理</a></li>
 </ul>
 <h2>VS Codeへの導入</h2>
 <ol>
-<li>利用したいプロジェクトのルートに <code>.github/agents/</code> を作成し、7つの <code>.agent.md</code> を配置します。</li>
+<li>利用したいプロジェクトのルートに <code>.github/agents/</code> を作成し、5つの <code>.agent.md</code> を配置します。</li>
 <li>共通指示の <code>copilot-instructions.md</code> は、そのプロジェクトの <code>.github/</code> に配置します。</li>
 <li>VS Codeでプロジェクトを開き、Copilot Chatのエージェント一覧から利用します。</li>
 </ol>
