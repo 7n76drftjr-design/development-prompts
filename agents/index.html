@@ -45,7 +45,25 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 - 専門外の視点からも意見を述べてよい。
 - 未確認事項と残るリスクを明確にする。
 - 実際に呼び出せなかったエージェントを、呼び出したかのように扱わない。</pre></section>
-<section class="block"><h2>導入時の注意</h2><p>このページはチーム設計と運用方法の説明です。Copilotで実際に使うには、各エージェントの定義ファイルをVS Codeが認識するユーザー用またはワークスペース用のエージェント配置先に保存し、利用環境でサブエージェントへの委任が可能か確認してください。ファイル配置先やYAML項目はVS Code / Copilotのバージョンに合わせて確認してください。</p></section>
+<section class="block"><h2>複数プロジェクトで共通利用する（推奨）</h2>
+<p>VS Code / GitHub Copilotでは、ユーザー共通のエージェントを <code>~/.copilot/agents/</code> に配置できます。この場所に登録すれば、同じマシン上の複数ワークスペースから利用できます。プロジェクトごとに5人分のファイルをコピーする必要はありません。</p>
+<ol>
+<li>このリポジトリをローカルに clone する（Privateリポジトリの場合は、GitHub認証済みの方法で取得）。</li>
+<li>リポジトリのルートで <code>bash ./install-global-agents.sh</code> を実行する。</li>
+<li>VS Codeを再読み込みするか、Copilot Chatを開き直し、エージェント一覧に5人が表示されることを確認する。</li>
+</ol>
+<p>インストーラーは5つのエージェントを <code>~/.copilot/agents/</code> に、共通指示を <code>~/.copilot/instructions/hogwarts.instructions.md</code> に配置します。既存の同名ファイルがある場合は、この評議会の内容で上書きします。</p>
+<pre>mkdir -p ~/.copilot/agents ~/.copilot/instructions
+bash ./install-global-agents.sh</pre>
+<p class="note">この設定はインストールしたマシンのユーザー単位です。別のPCでも使う場合は、そのPCでも同じ手順を実行してください。ユーザー共通ファイルはVS Code Settings Syncで自動同期されるとは限りません。</p>
+</section>
+<section class="block"><h2>プロジェクト固有の指示は分ける</h2>
+<p>5人の人格・役割・評議会の共通ルールはユーザー共通にし、Javaのビルド手順、Vueの規約、各リポジトリ固有の構成などは、それぞれのプロジェクトの <code>.github/copilot-instructions.md</code> や <code>.github/instructions/</code> に置くのがおすすめです。共通ルールとプロジェクト固有ルールの矛盾を避けられます。</p>
+</section>
+<section class="block"><h2>ワークスペース限定で使う場合</h2>
+<p>特定プロジェクトだけで使いたい場合は、従来どおりそのリポジトリの <code>.github/agents/</code> に5つの <code>.agent.md</code> を配置します。ユーザー共通とワークスペース用を両方に置くと、同名エージェントの競合や優先順位が発生する場合があるため、通常はどちらか一方に統一してください。</p>
+</section>
+<section class="block"><h2>導入時の注意</h2><p>ユーザー用エージェントはVS CodeのCopilot harnessで利用する想定です。実際のサブエージェント委任は利用中のCopilot環境・モデル・設定に依存します。エージェントが一覧に表示されることと、ダンブルドアが他のエージェントを実際に呼び出せることは別なので、簡単なタスクで委任動作も確認してください。</p></section>
 
 <section class="block"><h2>Copilot用 定義ファイル</h2>
 <p>以下はリポジトリに追加した実ファイルです。リンクから内容を確認・コピーできます。</p>
