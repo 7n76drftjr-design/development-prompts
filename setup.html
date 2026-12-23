@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="GitHub Copilot共通Agent・Skillのインストール、更新、追加手順。">
+<title>Copilotセットアップ手順 | Development Prompts</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--surface:#fff;--text:#182230;--muted:#667085;--line:#e5e9ef;--accent:#315efb;--soft:#eef2ff;--green:#087443}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.75}
+header{background:#fff;border-bottom:1px solid var(--line)}.wrap{max-width:900px;margin:auto;padding:0 22px}.top{padding:28px 0}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}h1{font-size:clamp(26px,5vw,36px);line-height:1.25;margin:8px 0}.lead{color:var(--muted);margin:8px 0}
+main{padding:28px 0 60px}.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px;margin:0 0 16px}.card h2{font-size:20px;margin:0 0 10px}.card h3{font-size:16px;margin:18px 0 6px}.muted{color:var(--muted);font-size:13px}.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:#2949bf;font-weight:700;font-size:13px;margin-right:7px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172033;color:#f4f6fb;padding:15px;border-radius:10px;font-size:13px;line-height:1.65;overflow:auto}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}p code,li code{background:#f0f2f5;padding:2px 5px;border-radius:5px;color:#344054}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}a.btn{display:inline-block;padding:9px 13px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-weight:700;font-size:13px}.secondary{background:#eef0f4!important;color:#344054!important}
+.note{border-left:4px solid #d49a28;background:#fff9eb;padding:13px 15px;border-radius:8px;font-size:13px}.good{border-left-color:#15945a;background:#effaf4}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:650}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+@media(max-width:650px){.wrap{padding:0 16px}.card{padding:17px}table{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="eyebrow">GITHUB COPILOT · SETUP GUIDE</div><h1>共通Agent・Skill セットアップ手順</h1><p class="lead">一度インストールすれば、同じPC上の複数のVS Codeプロジェクトで共通のAgent・Skillを利用するための手順です。</p><div class="actions"><a class="btn secondary" href="./">プロンプト一覧へ戻る</a><a class="btn" href="https://github.com/7n76drftjr-design/development-prompts">GitHubリポジトリ</a></div></div></header>
+<main class="wrap">
+<section class="card"><h2>1. 何がインストールされる？</h2>
+<table><thead><tr><th>種類</th><th>リポジトリ内の原本</th><th>PC内の配置先</th></tr></thead><tbody>
+<tr><td>Agent</td><td><code>.github/agents/</code></td><td><code>~/.copilot/agents/</code></td></tr>
+<tr><td>Instructions</td><td><code>.github/instructions/</code></td><td><code>~/.copilot/instructions/</code></td></tr>
+<tr><td>Skills</td><td><code>skills/&lt;skill名&gt;/SKILL.md</code></td><td><code>~/.copilot/skills/&lt;skill名&gt;/</code></td></tr>
+</tbody></table>
+<p class="muted">GitHubは定義ファイルの保管場所、PC内のユーザー領域はCopilotが読み込むための配置先です。GitHubに置くだけではPCのCopilotには追加されません。</p></section>
+<section class="card"><h2>2. 初回インストール</h2>
+<p><span class="step">1</span> GitHubからリポジトリをCloneします。</p>
+<pre><code>git clone https://github.com/7n76drftjr-design/development-prompts.git
+cd development-prompts</code></pre>
+<p><span class="step">2</span> インストールスクリプトを実行します。</p>
+<pre><code>bash ./install-global-agents.sh</code></pre>
+<p><span class="step">3</span> VS Codeを再読み込みし、Copilot ChatのAgent選択欄やSkillの利用可否を確認します。</p>
+<div class="note good">このスクリプトは現在のユーザーのホームディレクトリ（<code>~</code>）にファイルを配置します。管理者権限は通常不要です。</div>
+</section>
+<section class="card"><h2>3. 2台目のPCにも導入する</h2>
+<p>自宅PCと会社PCなど、利用したいPCごとに初回インストールを行います。GitHubリポジトリへアクセスできる認証が必要です。</p>
+<pre><code>git clone https://github.com/7n76drftjr-design/development-prompts.git
+cd development-prompts
+bash ./install-global-agents.sh</code></pre>
+<p class="muted">会社PCでは、社内のソフトウェア利用ルール・GitHubアクセス制限・スクリプト実行ポリシーに従ってください。</p>
+</section>
+<section class="card"><h2>4. 最新版へ更新する</h2>
+<p>すでにClone済みのPCでは、リポジトリのフォルダに移動して次を実行します。</p>
+<pre><code>git pull
+bash ./install-global-agents.sh</code></pre>
+<p>GitHub上でAgent・Skill・Instructionsを変更した後、利用する各PCでこの更新操作を行います。自動で全PCへ配信されるわけではありません。</p>
+</section>
+<section class="card"><h2>5. Skillの使い方</h2>
+<p>Copilot Chatで作業を依頼すると、Skillの説明と依頼内容が合致した場合にCopilotがSkillを選択して利用できます。対応する環境ではSkill名を指定して明示的に利用することもできます。</p>
+<table><thead><tr><th>Skill</th><th>用途</th></tr></thead><tbody>
+<tr><td><code>bug-investigation</code></td><td>ログ・再現条件・コードに基づく原因調査</td></tr>
+<tr><td><code>flow-analysis</code></td><td>呼び出し関係・処理順序・データフロー解析</td></tr>
+<tr><td><code>code-review</code></td><td>仕様・安全性・品質観点のコードレビュー</td></tr>
+<tr><td><code>ut-test-design</code></td><td>単体テスト観点・ケース設計</td></tr>
+<tr><td><code>it-test-design</code></td><td>画面・API・DBを含む結合テスト設計</td></tr>
+<tr><td><code>curl-api-analysis</code></td><td>API仕様解析・編集用JSON・curl生成</td></tr>
+<tr><td><code>translation</code></td><td>日本語から自然な英語への翻訳</td></tr>
+</tbody></table>
+</section>
+<section class="card"><h2>6. 新しいSkillを追加する</h2>
+<p><span class="step">1</span> リポジトリの <code>skills/</code> にSkill名のフォルダを作成します。</p>
+<pre><code>skills/
+└── my-skill/
+    └── SKILL.md</code></pre>
+<p><span class="step">2</span> <code>SKILL.md</code> の先頭に、名前と説明を記載します。</p>
+<pre><code>---
+name: my-skill
+description: このSkillが何をするか、どんな依頼で使うかを具体的に説明する。
+---
+
+# Skillの手順
+
+ここに作業手順・判断基準・出力形式を記載します。</code></pre>
+<p><span class="step">3</span> GitHubへCommit・Pushし、各PCで「最新版へ更新」を実行します。</p>
+<p class="muted">Skillのフォルダ名とfrontmatterのnameは一致させ、説明文には利用条件や対象タスクを具体的に書くと選択されやすくなります。</p>
+</section>
+<section class="card"><h2>7. うまく認識されない場合</h2>
+<ul>
+<li>VS CodeとGitHub Copilot ChatがAgent Skillsに対応したバージョンか確認する。</li>
+<li>ファイルが <code>~/.copilot/skills/&lt;skill名&gt;/SKILL.md</code> に配置されているか確認する。</li>
+<li><code>SKILL.md</code> のfrontmatter（<code>name</code> と <code>description</code>）に誤りがないか確認する。</li>
+<li>VS Codeを再読み込みする。必要ならCopilot Chatを開き直す。</li>
+<li>組織ポリシーやVS Codeの設定で機能が制限されていないか確認する。</li>
+</ul>
+<div class="note">Agent・Skillの検出仕様やユーザー共通ディレクトリの対応は、VS Code / GitHub Copilotのバージョンによって変わる場合があります。認識されない場合は公式ドキュメントも確認してください。</div>
+<div class="actions"><a class="btn" href="https://code.visualstudio.com/docs/copilot/customization/agent-skills">VS Code公式：Agent Skills</a><a class="btn secondary" href="https://docs.github.com/en/copilot">GitHub Copilot Docs</a></div>
+</section>
+</main>
+<footer><div class="wrap">Development Prompts · Copilot共通環境セットアップガイド</div></footer>
+</body></html>
