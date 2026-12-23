@@ -48,6 +48,28 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 - 未確認事項と残るリスクを明確にする。
 - 実際に呼び出せなかったエージェントを、呼び出したかのように扱わない。</pre></section>
 <section class="block"><h2>導入時の注意</h2><p>このページはチーム設計と運用方法の説明です。Copilotで実際に使うには、各エージェントの定義ファイルをVS Codeが認識するユーザー用またはワークスペース用のエージェント配置先に保存し、利用環境でサブエージェントへの委任が可能か確認してください。ファイル配置先やYAML項目はVS Code / Copilotのバージョンに合わせて確認してください。</p></section>
+
+<section class="block"><h2>Copilot用 定義ファイル</h2>
+<p>以下はリポジトリに追加した実ファイルです。リンクから内容を確認・コピーできます。</p>
+<ul>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/copilot-instructions.md">共通指示：copilot-instructions.md</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/dumbledore.agent.md">Dumbledore — 統括</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/hermione.agent.md">Hermione — 技術調査</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/harry.agent.md">Harry — 実装</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/snape.agent.md">Snape — コードレビュー</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/ron.agent.md">Ron — テスト</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/draco.agent.md">Draco — 反証・リスク分析</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/mcgonagall.agent.md">McGonagall — 品質管理</a></li>
+</ul>
+<h2>VS Codeへの導入</h2>
+<ol>
+<li>利用したいプロジェクトのルートに <code>.github/agents/</code> を作成し、7つの <code>.agent.md</code> を配置します。</li>
+<li>共通指示の <code>copilot-instructions.md</code> は、そのプロジェクトの <code>.github/</code> に配置します。</li>
+<li>VS Codeでプロジェクトを開き、Copilot Chatのエージェント一覧から利用します。</li>
+</ol>
+<p class="note">このリポジトリ内の定義ファイルはワークスペース用です。複数のプロジェクトで使う場合は、各プロジェクトへコピーするか、ユーザー用の <code>~/.copilot/agents/</code> にエージェント定義を配置してください。共通指示ファイルの適用範囲は配置先の仕様に従います。</p>
+</section>
+
 </main>
 <footer><div class="wrap">Development Prompts · Hogwarts Development Council</div></footer>
 </body></html>
