@@ -9,6 +9,8 @@ https://7n76drftjr-design.github.io/development-prompts/
 
 ## 収録内容
 
+- [ホグワーツ開発評議会](agents/)：GitHub Copilot向けの7人のカスタムエージェント構成、役割分担、議論の進め方
+
 - [curlコマンド生成・APIリクエスト解析](prompts/api/curl-generator.md)：JavaのResource・DTO・Enum等からAPI情報とリクエストボディを解析し、編集可能なJSONとcurlを生成
 
 - [UTテストケース作成](prompts/testing/ut-test.md)：Javaのクラス・メソッド単位の単体テスト設計
