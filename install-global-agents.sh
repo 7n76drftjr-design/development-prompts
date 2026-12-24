@@ -9,7 +9,10 @@ AGENT_TARGET="$HOME/.copilot/agents"
 INSTRUCTION_TARGET="$HOME/.copilot/instructions"
 SKILL_TARGET="$HOME/.copilot/skills"
 
-agents=(dumbledore hermione harry snape mcgonagall)
+agents=(
+  dumbledore hermione harry snape mcgonagall
+  chairman socrates da-vinci einstein sun-tzu napoleon
+)
 
 if [[ ! -d "$AGENT_SOURCE" || ! -f "$INSTRUCTION_SOURCE" || ! -d "$SKILL_SOURCE" ]]; then
   echo "Error: Run this script from the cloned development-prompts repository." >&2
@@ -42,6 +45,7 @@ for skill_dir in "$SKILL_SOURCE"/*; do
   cp -R "$skill_dir/." "$SKILL_TARGET/$skill_name/"
   echo "Installed Skill: $SKILL_TARGET/$skill_name"
 done
+
 echo
-echo "Hogwarts Development Council and shared Skills installed for this user."
+echo "Hogwarts Development Council and Historical Council agents and shared Skills installed for this user."
 echo "Reload VS Code and check the Copilot Chat agent picker."
