@@ -24,6 +24,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <section class="card"><h2>1. 何がインストールされる？</h2>
 <table><thead><tr><th>種類</th><th>リポジトリ内の原本</th><th>PC内の配置先</th></tr></thead><tbody>
 <tr><td>Agent</td><td><code>.github/agents/</code></td><td><code>~/.copilot/agents/</code></td></tr>
+<tr><td>歴史人物チーム</td><td>Chairman＋専門家5名</td><td>議長を選択して協議を依頼</td></tr>
 <tr><td>Instructions</td><td><code>.github/instructions/</code></td><td><code>~/.copilot/instructions/</code></td></tr>
 <tr><td>Skills</td><td><code>skills/&lt;skill名&gt;/SKILL.md</code></td><td><code>~/.copilot/skills/&lt;skill名&gt;/</code></td></tr>
 </tbody></table>
@@ -50,7 +51,34 @@ bash ./install-global-agents.sh</code></pre>
 bash ./install-global-agents.sh</code></pre>
 <p>GitHub上でAgent・Skill・Instructionsを変更した後、利用する各PCでこの更新操作を行います。自動で全PCへ配信されるわけではありません。</p>
 </section>
-<section class="card"><h2>5. Skillの使い方</h2>
+<section class="card"><h2>5. Agentチームの使い分け</h2>
+<h3>ホグワーツ開発評議会</h3>
+<p>ダンブルドア（統括）、ハーマイオニー（調査）、ハリー（実装）、スネイプ（厳格なレビュー）、マクゴナガル（品質管理）で構成します。開発タスクに応じて担当Agentを選択してください。</p>
+<h3>歴史上の人物による協議チーム</h3>
+<table><thead><tr><th>Agent</th><th>役割</th></tr></thead><tbody>
+<tr><td>Chairman</td><td>議長。協議レベルの判定、専門家への委任、意見の統合</td></tr>
+<tr><td>Socrates</td><td>前提・目的・問題の本質を問い直す</td></tr>
+<tr><td>Da Vinci</td><td>創造的な発想、設計、代替案を考える</td></tr>
+<tr><td>Einstein</td><td>論理・根拠・技術的整合性を検証する</td></tr>
+<tr><td>Sun Tzu</td><td>戦略、依存関係、リスク、運用影響を分析する</td></tr>
+<tr><td>Napoleon</td><td>選択肢を比較し、意思決定と実行計画をまとめる</td></tr>
+</tbody></table>
+<h3>協議の依頼方法</h3>
+<p>Copilot ChatでChairmanを選択して、次のように指示します。</p>
+<pre><code>@全員協議
+Javaの入力チェックをResource層とService層の
+どちらに配置すべきか、5人で議論して。</code></pre>
+<ul>
+<li><code>@全員協議</code>：専門家5名全員を呼び出して協議</li>
+<li><code>@専門家レビュー</code>：議題に関係する2〜3名で検討</li>
+<li><code>@ソクラテス</code> など：指定した専門家に意見を求める</li>
+<li><code>@通常回答</code>：サブエージェントを呼び出さず回答</li>
+</ul>
+<p>明示指定がない場合、Chairmanが質問の内容から通常回答・専門家レビュー・全員協議を判断します。設計や技術選定など重要な判断では全員協議を行い、単純な用語説明では通常回答にします。</p>
+<div class="note">協議にはVS Code / GitHub CopilotのSubagents機能が必要です。Copilot ChatでSubagentsを有効にし、Chairmanにサブエージェント呼び出し用のtaskツールが利用できることを確認してください。Agent定義だけで協議が自動実行されるわけではありません。</div>
+<div class="actions"><a class="btn" href="agents/historical-council.html">歴史上の人物チームの詳細</a></div>
+</section>
+<section class="card"><h2>6. Skillの使い方</h2>
 <p>Copilot Chatで作業を依頼すると、Skillの説明と依頼内容が合致した場合にCopilotがSkillを選択して利用できます。対応する環境ではSkill名を指定して明示的に利用することもできます。</p>
 <table><thead><tr><th>Skill</th><th>用途</th></tr></thead><tbody>
 <tr><td><code>bug-investigation</code></td><td>ログ・再現条件・コードに基づく原因調査</td></tr>
@@ -62,7 +90,7 @@ bash ./install-global-agents.sh</code></pre>
 <tr><td><code>translation</code></td><td>日本語から自然な英語への翻訳</td></tr>
 </tbody></table>
 </section>
-<section class="card"><h2>6. 新しいSkillを追加する</h2>
+<section class="card"><h2>7. 新しいSkillを追加する</h2>
 <p><span class="step">1</span> リポジトリの <code>skills/</code> にSkill名のフォルダを作成します。</p>
 <pre><code>skills/
 └── my-skill/
@@ -79,7 +107,7 @@ description: このSkillが何をするか、どんな依頼で使うかを具�
 <p><span class="step">3</span> GitHubへCommit・Pushし、各PCで「最新版へ更新」を実行します。</p>
 <p class="muted">Skillのフォルダ名とfrontmatterのnameは一致させ、説明文には利用条件や対象タスクを具体的に書くと選択されやすくなります。</p>
 </section>
-<section class="card"><h2>7. うまく認識されない場合</h2>
+<section class="card"><h2>8. うまく認識されない場合</h2>
 <ul>
 <li>VS CodeとGitHub Copilot ChatがAgent Skillsに対応したバージョンか確認する。</li>
 <li>ファイルが <code>~/.copilot/skills/&lt;skill名&gt;/SKILL.md</code> に配置されているか確認する。</li>
