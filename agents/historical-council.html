@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="ソクラテス、ダ・ヴィンチ、アインシュタイン、孫子、ナポレオンによるGitHub Copilot協議チーム。">
+<title>歴史上の人物による協議チーム | Development Prompts</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--surface:#fff;--text:#182230;--muted:#667085;--line:#e5e9ef;--accent:#315efb;--soft:#eef2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.75}
+header{background:#fff;border-bottom:1px solid var(--line)}.wrap{max-width:1000px;margin:auto;padding:0 22px}.top{padding:32px 0}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.13em;color:var(--accent)}h1{font-size:clamp(27px,5vw,40px);line-height:1.25;margin:8px 0}.lead{color:var(--muted);margin:0}.back{display:inline-block;margin-top:14px;color:var(--accent);text-decoration:none;font-weight:700;font-size:14px}
+main{padding:28px 0 64px}.intro,.card,.block{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}.intro{margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{min-width:0}.card h2{font-size:20px;margin:4px 0}.role{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.07em}.card p{margin:7px 0;color:var(--muted);font-size:14px}.tag{display:inline-block;background:var(--soft);color:#2949bf;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700;margin:3px 4px 0 0}.block{margin-top:18px}.block h2{font-size:21px;margin:0 0 10px}.block h3{font-size:16px;margin:18px 0 6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172033;color:#f4f6fb;padding:16px;border-radius:10px;font-size:13px;line-height:1.65}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.note{color:var(--muted);font-size:13px}.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}.flow div{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-weight:650}.flow span{color:var(--accent);font-weight:800}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{padding:0 16px}.top{padding:25px 0}.intro,.card,.block{padding:18px}.flow{grid-template-columns:1fr}.flow span{text-align:center;transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="eyebrow">DEVELOPMENT PROMPTS / CUSTOM AGENTS</div><h1>歴史上の人物による協議チーム</h1><p class="lead">異なる思考様式を持つ5人の専門家が議論し、議長が結論を統合するGitHub Copilotチーム。</p><a class="back" href="../index.html">← 開発プロンプト集へ戻る</a></div></header>
+<main class="wrap">
+<section class="intro"><h2>チームの設計思想</h2><p>5人は同じ答えを出すための役割分担ではありません。前提を疑い、可能性を広げ、論理を検証し、リスクを読み、実行可能な判断にまとめる。それぞれ異なる観点をぶつけることで、結論の質を高めます。</p><span class="tag">GitHub Copilot</span><span class="tag">Custom Agents</span><span class="tag">Subagents</span><span class="tag">Multi-perspective Review</span></section>
+<div class="grid">
+<article class="card"><div class="role">QUESTION & FIRST PRINCIPLES</div><h2>ソクラテス / Socrates</h2><p>前提・目的・定義を問い直す。本当に解くべき問題は何か、暗黙の仮定は正しいかを検証する。</p><ul><li>要件の曖昧さや矛盾を発見</li><li>問題の本質と成功条件を明確化</li><li>結論を左右する確認質問を提示</li></ul></article>
+<article class="card"><div class="role">CREATIVITY & DESIGN</div><h2>レオナルド・ダ・ヴィンチ / Da Vinci</h2><p>観察と創造的な発想で、既存の枠にとらわれない設計や代替案を考える。</p><ul><li>複数の設計案・解決策を提案</li><li>単純化・再利用・統合の可能性を検討</li><li>実用性のある新しいアプローチを提示</li></ul></article>
+<article class="card"><div class="role">LOGIC & TECHNICAL VALIDATION</div><h2>アインシュタイン / Einstein</h2><p>論理・根拠・技術的整合性を検証する。主張の飛躍や矛盾、反例を見つける。</p><ul><li>事実・仮説・推測を切り分ける</li><li>技術仕様や因果関係を確認</li><li>境界条件・例外・再現可能性を検証</li></ul></article>
+<article class="card"><div class="role">STRATEGY & RISK</div><h2>孫子 / Sun Tzu</h2><p>全体を俯瞰し、依存関係、運用、将来の変更、障害時の影響を分析する。</p><ul><li>短期・中期・長期の影響を評価</li><li>リスクと回避・軽減策を提示</li><li>資源配分と実行順序を検討</li></ul></article>
+<article class="card"><div class="role">DECISION & EXECUTION</div><h2>ナポレオン / Napoleon</h2><p>複数の意見を比較し、優先順位を付け、実行可能な結論と計画にまとめる。</p><ul><li>判断基準をそろえて選択肢を比較</li><li>採用案・不採用案の理由を明確化</li><li>具体的な実行手順と優先順位を提示</li></ul></article>
+<article class="card"><div class="role">COORDINATION</div><h2>議長 / Chairman</h2><p>質問の重要度から協議レベルを判断し、5人を呼び出して議論を進行。反論・再検討を経て最終回答を作成する。</p><ul><li>議題と制約の整理</li><li>専門家への独立した意見依頼</li><li>対立点の再検討と最終統合</li></ul></article>
+</div>
+<section class="block"><h2>協議の流れ</h2><div class="flow"><div>議長が議題・制約を整理</div><span>→</span><div>5人が独立して検討</div></div><div class="flow"><div>意見の相違点を整理</div><span>→</span><div>反論・再検討</div></div><div class="flow"><div>ナポレオンが意思決定案を作成</div><span>→</span><div>議長が最終回答を統合</div></div><p class="note">実際に呼び出したAgentの意見だけを報告します。全員一致を強制せず、少数意見や未解決点も残します。</p></section>
+<section class="block"><h2>協議の発動条件</h2><table><thead><tr><th>指示・状況</th><th>動作</th></tr></thead><tbody>
+<tr><td><code>@全員協議</code></td><td>5人全員を呼び出し、独立した意見・反論・再検討を行う</td></tr>
+<tr><td><code>@専門家レビュー</code></td><td>議題に関係する2〜3人を選んで検討する</td></tr>
+<tr><td><code>@ソクラテス</code> など</td><td>指定された専門家に意見を求める</td></tr>
+<tr><td><code>@通常回答</code></td><td>サブエージェントを呼び出さず通常回答する</td></tr>
+<tr><td>指示なし・単純な質問</td><td>通常回答</td></tr>
+<tr><td>指示なし・技術調査やコードレビュー</td><td>専門家レビュー</td></tr>
+<tr><td>指示なし・設計や技術選定など重要な判断</td><td>全員協議</td></tr>
+</tbody></table></section>
+<section class="block"><h2>Copilotでの使い方</h2><ol><li>リポジトリをPullし、<code>bash ./install-global-agents.sh</code> を実行する。</li><li>VS Codeを再読み込みし、Copilot Chatで <code>Chairman</code> を選択する。</li><li>次のように議題を入力する。</li></ol><pre><code>@全員協議
+
+Javaの入力チェックをResource層とService層の
+どちらに配置すべきか議論して。
+
+各メンバーの意見、反論・再検討、最終結論、
+残るリスクを整理して報告して。</code></pre>
+<h3>動作に必要な設定</h3><ul><li>VS Code / GitHub CopilotがSubagentsに対応したバージョンであること。</li><li>Copilot ChatでSubagents機能を有効にすること。</li><li>Chairmanにサブエージェント呼び出し用の <code>task</code> ツールが利用できること。</li></ul><p class="note">Agent定義ファイルは役割と協議手順を指示するものです。ファイルを追加しただけで協議が自動的に動くわけではなく、実際の委任はCopilot側のSubagents機能に依存します。利用環境で呼び出し動作をテストしてください。</p></section>
+<section class="block"><h2>定義ファイル</h2><p>各Agentの定義はGitHubリポジトリで管理しています。</p><ul>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/chairman.agent.md">Chairman</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/socrates.agent.md">Socrates</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/da-vinci.agent.md">Da Vinci</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/einstein.agent.md">Einstein</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/sun-tzu.agent.md">Sun Tzu</a></li>
+<li><a href="https://github.com/7n76drftjr-design/development-prompts/blob/main/.github/agents/napoleon.agent.md">Napoleon</a></li>
+</ul></section>
+</main>
+<footer><div class="wrap">Development Prompts · Historical Council</div></footer>
+</body></html>
